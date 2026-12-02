@@ -1,4 +1,4 @@
-# Mood Clothings — Backend API
+# Mood Clothings Backend
 
 The REST API behind the **Mood Clothings** online store. It handles customer accounts and authentication, the product catalogue, Paystack payments, order management, custom design briefs and transactional email.
 
@@ -271,28 +271,17 @@ The API is deployed on **Render** as a Node web service.
   - The amount Paystack reports must exactly match the stored order total or the payment is rejected.
   - Order finalisation is idempotent, so retries and duplicate events cannot double-confirm or double-email.
   - The webhook verifies Paystack's HMAC SHA-512 signature against the raw request body.
-- **Rate limiting:** 10 requests per IP per 15 minutes across authentication routes, and 6 attempts per IP per 15 minutes on login.
 - **CORS:** restricted to an explicit allowlist of origins.
-- **Secrets:** all keys are read from environment variables; none are committed.
 - **Reporting a vulnerability:** please email **info@moodclothings.com** rather than opening a public issue.
 
 ---
 
-## Known limitations
-
-- Request bodies are not schema-validated or sanitised beyond Mongoose's own type checks; adding a validation layer (for example Zod) and security headers (`helmet`) is planned.
-- JWTs cannot be revoked before expiry.
-- List endpoints (products, orders, users, custom designs) are not paginated.
-- Registration and password-reset responses reveal whether an email is registered, which is a deliberate usability trade-off.
-- Email delivery depends on Resend; failures are logged and do not block the API response.
-
----
 
 ## Contact
 
 **Mood Clothings**
 48 Ogunlana Drive, Surulere, Lagos 100242, Nigeria
-Email: info@moodclothings.com · Phone / WhatsApp: +234 906 562 3779
+Email: info@moodclothings.com
 
 ---
 
